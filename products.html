@@ -54,10 +54,6 @@
             </div>
         </div>
     </nav>
-    
-
-
-                
 
     <!-- 3. Shop Banner Header -->
     <section class="hero-section text-center py-5" style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/hero-bg.webp') center/cover no-repeat;">
@@ -66,82 +62,12 @@
         </div>
     </section>
 
-    <!-- 4. Products Grid Section -->
+    <!-- 4. Products Grid Section (Loaded dynamically from Spring Boot API) -->
     <section class="container py-5">
-        <div class="row g-4">
-            
-            <!-- Product 1: Bundle Pack -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0 rounded-3 text-center p-3 position-relative">
-                    <span class="badge bg-secondary position-absolute top-0 start-0 m-3 px-3 py-2">SOLD OUT</span>
-                    <img src="images/bundlePack.jpeg" class="card-img-top rounded-3 my-2" alt="Value Pack" style="height: 250px; object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#bundleModal">
-                    <div class="card-body d-flex flex-column">
-                        <h6 class="fw-bold text-uppercase">VINYA AYURVEDA BUNDLE - VALUE PACK</h6>
-                        <span class="badge bg-danger w-50 mx-auto my-2 py-2">Out of Stock</span>
-                        <h5 class="fw-bold text-dark mt-auto mb-3">AU$68.00</h5>
-                        <button class="btn btn-outline-secondary w-100 py-2" data-bs-toggle="modal" data-bs-target="#bundleModal">View Details</button>
-                    </div>
-                </div>
+        <div class="row g-4" id="products-grid">
+            <div class="col-12 text-center py-4">
+                <p class="text-muted">Loading products from store...</p>
             </div>
-
-            <!-- Product 2: Hair Oil 250ml -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0 rounded-3 text-center p-3 position-relative">
-                    <span class="badge bg-dark position-absolute top-0 end-0 m-3 px-3 py-2">ON SALE</span>
-                    <img src="images/oilsBottle.jpeg" class="card-img-top rounded-3 my-2" alt="Hair Oil 250ml" style="height: 250px; object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#oil250Modal">
-                    <div class="card-body d-flex flex-column">
-                        <h6 class="fw-bold text-uppercase">VINYA AYURVEDA HAIR OIL - 250ML</h6>
-                        <div class="my-2">
-                            <span class="fw-bold text-vinya fs-5">AU$40.00</span>
-                            <span class="text-muted text-decoration-line-through ms-2">AU$50.00</span>
-                        </div>
-                        <button class="btn btn-vinya w-100 py-2 mt-auto" data-bs-toggle="modal" data-bs-target="#oil250Modal">Buy Now</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 3: Hair Oil 100ml -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0 rounded-3 text-center p-3 position-relative">
-                    <span class="badge bg-dark position-absolute top-0 end-0 m-3 px-3 py-2">ON SALE</span>
-                    <img src="images/hairOil.jpeg" class="card-img-top rounded-3 my-2" alt="Hair Oil 100ml" style="height: 250px; object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#oil100Modal">
-                    <div class="card-body d-flex flex-column">
-                        <h6 class="fw-bold text-uppercase">VINYA AYURVEDA HAIR OIL - 100ML</h6>
-                        <div class="my-2">
-                            <span class="fw-bold text-vinya fs-5">AU$18.00</span>
-                            <span class="text-muted text-decoration-line-through ms-2">AU$22.00</span>
-                        </div>
-                        <button class="btn btn-vinya w-100 py-2 mt-auto" data-bs-toggle="modal" data-bs-target="#oil100Modal">Buy Now</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 4: Shampoo Bar -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0 rounded-3 text-center p-3 position-relative">
-                    <span class="badge bg-secondary position-absolute top-0 start-0 m-3 px-3 py-2">SOLD OUT</span>
-                    <img src="images/soapImage.jpeg" class="card-img-top rounded-3 my-2" alt="Shampoo Bar" style="height: 250px; object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#shampooModal">
-                    <div class="card-body d-flex flex-column">
-                        <h6 class="fw-bold text-uppercase">VINYA AYURVEDA SHAMPOO BAR</h6>
-                        <span class="badge bg-danger w-50 mx-auto my-2 py-2">Out of Stock</span>
-                        <h5 class="fw-bold text-dark mt-auto mb-3">AU$22.00</h5>
-                        <button class="btn btn-outline-secondary w-100 py-2" data-bs-toggle="modal" data-bs-target="#shampooModal">View Details</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 5: Gift Card -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0 rounded-3 text-center p-3">
-                    <img src="images/giftVoucher.jpeg" class="card-img-top rounded-3 my-2" alt="Gift Card" style="height: 250px; object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#giftModal">
-                    <div class="card-body d-flex flex-column">
-                        <h6 class="fw-bold text-uppercase">GIFT CARD</h6>
-                        <h5 class="fw-bold text-vinya my-2">AU$100.00</h5>
-                        <button class="btn btn-vinya w-100 py-2 mt-auto" data-bs-toggle="modal" data-bs-target="#giftModal">Buy Now</button>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </section>
 
@@ -161,7 +87,7 @@
                         </div>
                         <div class="col-md-6">
                             <h4 class="fw-bold">VINYA AYURVEDA BUNDLE - VALUE PACK</h4>
-                            <h3 class="fw-bold text-dark my-2">AU$68.00</h3>
+                            <h3 class="fw-bold text-dark my-2" id="modal-bundle-price">AU$68.00</h3>
                             <span class="badge bg-danger mb-3">Sold out</span>
                             <p class="small text-muted mb-2">CONTAINS: HAIR OIL 250ml + HAIR OIL 100ml + SHAMPOO BAR</p>
                             <ul class="small text-muted ps-3">
@@ -197,7 +123,7 @@
                         <div class="col-md-6">
                             <h4 class="fw-bold">VINYA AYURVEDA HAIR OIL - 250ML</h4>
                             <div class="my-2">
-                                <span class="fw-bold text-vinya fs-3">AU$40.00</span>
+                                <span class="fw-bold text-vinya fs-3" id="modal-oil250-price">AU$40.00</span>
                                 <span class="text-muted text-decoration-line-through ms-2">AU$50.00</span>
                                 <span class="badge bg-warning text-dark ms-2">Save 20%</span>
                             </div>
@@ -232,7 +158,7 @@
                         <div class="col-md-6">
                             <h4 class="fw-bold">VINYA AYURVEDA HAIR OIL - 100ML</h4>
                             <div class="my-2">
-                                <span class="fw-bold text-vinya fs-3">AU$18.00</span>
+                                <span class="fw-bold text-vinya fs-3" id="modal-oil100-price">AU$18.00</span>
                                 <span class="text-muted text-decoration-line-through ms-2">AU$22.00</span>
                                 <span class="badge bg-warning text-dark ms-2">Save 18%</span>
                             </div>
@@ -266,7 +192,7 @@
                         </div>
                         <div class="col-md-6">
                             <h4 class="fw-bold">VINYA AYURVEDA SHAMPOO BAR</h4>
-                            <h3 class="fw-bold text-dark my-2">AU$22.00</h3>
+                            <h3 class="fw-bold text-dark my-2" id="modal-shampoo-price">AU$22.00</h3>
                             <span class="badge bg-danger mb-3">Sold out</span>
                             <p class="text-muted small">100% Natural, Australian Homemade Ayurvedic Shampoo Bar created to nourish hair follicles and provide deep cleansing without synthetic chemicals.</p>
                             <h6 class="fw-bold small">Ingredients:</h6>
@@ -292,7 +218,7 @@
                         </div>
                         <div class="col-md-6">
                             <h4 class="fw-bold">GIFT CARD</h4>
-                            <h3 class="fw-bold text-vinya my-2">AU$100.00</h3>
+                            <h3 class="fw-bold text-vinya my-2" id="modal-gift-price">AU$100.00</h3>
                             <p class="text-muted small">Purchasing this digital gift card creates a unique code. The gift card recipient can enter this code at checkout to subtract the gift card value from their order total.</p>
                             <div class="mb-3">
                                 <label class="form-label small fw-bold">Select Gift Card Amount:</label>
@@ -353,5 +279,154 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Fetch Products from Spring Boot Backend -->
+    <script>
+        const API_URL = "http://localhost:8080/api/products";
+
+        const productConfig = {
+            "VINYA AYURVEDA BUNDLE - VALUE PACK": {
+                image: "images/bundlePack.jpeg",
+                modalId: "#bundleModal",
+                modalPriceId: "modal-bundle-price",
+                soldOut: true,
+                onSale: false,
+                originalPrice: null
+            },
+            "VINYA AYURVEDA HAIR OIL - 250ML": {
+                image: "images/oilsBottle.jpeg",
+                modalId: "#oil250Modal",
+                modalPriceId: "modal-oil250-price",
+                soldOut: false,
+                onSale: true,
+                originalPrice: 50.00
+            },
+            "VINYA AYURVEDA HAIR OIL - 100ML": {
+                image: "images/hairOil.jpeg",
+                modalId: "#oil100Modal",
+                modalPriceId: "modal-oil100-price",
+                soldOut: false,
+                onSale: true,
+                originalPrice: 22.00
+            },
+            "VINYA AYURVEDA SHAMPOO BAR": {
+                image: "images/soapImage.jpeg",
+                modalId: "#shampooModal",
+                modalPriceId: "modal-shampoo-price",
+                soldOut: true,
+                onSale: false,
+                originalPrice: null
+            },
+            "GIFT CARD": {
+                image: "images/giftVoucher.jpeg",
+                modalId: "#giftModal",
+                modalPriceId: "modal-gift-price",
+                soldOut: false,
+                onSale: false,
+                originalPrice: null
+            }
+        };
+
+        function formatAU(amount) {
+            return `AU$${Number(amount).toFixed(2)}`;
+        }
+
+        function buildProductCard(product) {
+            const nameKey = (product.productName || "").toUpperCase().trim();
+            const cfg = productConfig[nameKey] || {
+                image: "images/hairOil.jpeg",
+                modalId: "#oil100Modal",
+                modalPriceId: null,
+                soldOut: false,
+                onSale: false,
+                originalPrice: null
+            };
+
+            const currentPriceText = formatAU(product.price);
+
+            if (cfg.modalPriceId) {
+                const modalPriceEl = document.getElementById(cfg.modalPriceId);
+                if (modalPriceEl) {
+                    modalPriceEl.textContent = currentPriceText;
+                }
+            }
+
+            let topBadge = "";
+            let middleStatus = "";
+            let priceBlock = "";
+            let buttonHtml = "";
+
+            if (cfg.soldOut) {
+                topBadge = `<span class="badge bg-secondary position-absolute top-0 start-0 m-3 px-3 py-2">SOLD OUT</span>`;
+                middleStatus = `<span class="badge bg-danger w-50 mx-auto my-2 py-2">Out of Stock</span>`;
+                priceBlock = `<h5 class="fw-bold text-dark mt-auto mb-3">${currentPriceText}</h5>`;
+                buttonHtml = `<button class="btn btn-outline-secondary w-100 py-2" data-bs-toggle="modal" data-bs-target="${cfg.modalId}">View Details</button>`;
+            } else if (cfg.onSale) {
+                topBadge = `<span class="badge bg-dark position-absolute top-0 end-0 m-3 px-3 py-2">ON SALE</span>`;
+                const strikeHtml = cfg.originalPrice
+                    ? `<span class="text-muted text-decoration-line-through ms-2">${formatAU(cfg.originalPrice)}</span>`
+                    : "";
+                priceBlock = `
+                    <div class="my-2">
+                        <span class="fw-bold text-vinya fs-5">${currentPriceText}</span>
+                        ${strikeHtml}
+                    </div>
+                `;
+                buttonHtml = `<button class="btn btn-vinya w-100 py-2 mt-auto" data-bs-toggle="modal" data-bs-target="${cfg.modalId}">Buy Now</button>`;
+            } else {
+                priceBlock = `<h5 class="fw-bold text-vinya my-2">${currentPriceText}</h5>`;
+                buttonHtml = `<button class="btn btn-vinya w-100 py-2 mt-auto" data-bs-toggle="modal" data-bs-target="${cfg.modalId}">Buy Now</button>`;
+            }
+
+            const col = document.createElement("div");
+            col.className = "col-md-6 col-lg-4";
+            col.innerHTML = `
+                <div class="card h-100 shadow-sm border-0 rounded-3 text-center p-3 position-relative">
+                    ${topBadge}
+                    <img src="${cfg.image}" class="card-img-top rounded-3 my-2" alt="${product.productName}" style="height: 250px; object-fit: cover; cursor: pointer;" data-bs-toggle="modal" data-bs-target="${cfg.modalId}">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="fw-bold text-uppercase">${product.productName}</h6>
+                        ${middleStatus}
+                        ${priceBlock}
+                        ${buttonHtml}
+                    </div>
+                </div>
+            `;
+            return col;
+        }
+
+        async function loadProductsFromBackend() {
+            const grid = document.getElementById("products-grid");
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) {
+                    throw new Error(`Server returned ${response.status}`);
+                }
+
+                const products = await response.json();
+                grid.innerHTML = "";
+
+                if (!Array.isArray(products) || products.length === 0) {
+                    grid.innerHTML = `<div class="col-12 text-center py-4"><p class="text-muted">No products found in database.</p></div>`;
+                    return;
+                }
+
+                products.forEach((product) => {
+                    grid.appendChild(buildProductCard(product));
+                });
+            } catch (err) {
+                console.error("Error loading products:", err);
+                grid.innerHTML = `
+                    <div class="col-12 text-center py-4">
+                        <p class="text-danger">Could not load products from backend (http://localhost:8080/api/products). Please make sure Spring Boot is running.</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadProductsFromBackend);
+    </script>
 </body>
 </html>
+                
