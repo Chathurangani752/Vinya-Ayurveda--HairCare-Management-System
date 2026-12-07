@@ -1,3 +1,4 @@
+
 package com.vinya.haircare.config;
 
 import org.springframework.context.annotation.Bean;
@@ -12,11 +13,24 @@ public class HairCareSecurityConfig {
     @Bean
     public SecurityFilterChain hairCareSecurityFilterChain(HttpSecurity http) throws Exception {
         http
-            // Keep authentication enabled. Only skip CSRF checks for this module's API;
-            // the API endpoints still require the user to be authenticated.
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/haircare/**"))
+            .csrf(csrf -> csrf.ignoringRequestMatchers(
+                "/api/haircare/**",
+                "/api/customers/**",
+                "/api/products/**"
+            ))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/profile", "/progress", "/css/**", "/js/**", "/favicon.ico").permitAll()
+                .requestMatchers(
+                    "/",
+                    "/profile",
+                    "/progress",
+                    "/*.html",
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/favicon.ico",
+                    "/api/customers/**",
+                    "/api/products/**"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(Customizer.withDefaults());

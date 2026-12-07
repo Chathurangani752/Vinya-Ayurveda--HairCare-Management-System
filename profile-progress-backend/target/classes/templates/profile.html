@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Hair Profile | Vinya Ayurveda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark site-nav">
+  <div class="container">
+    <a class="navbar-brand brand" href="https://www.vinyaayurveda.com.au/" target="_blank" rel="noreferrer">
+      <span class="brand-leaf">❧</span><span>VINYA <small>AYURVEDA</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <div class="navbar-nav ms-auto"><a class="nav-link active" href="/profile">My Profile</a><a class="nav-link" href="/progress">Hair Progress</a><a class="nav-link" href="https://www.vinyaayurveda.com.au/" target="_blank" rel="noreferrer">Official Website ↗</a></div>
+    </div>
+  </div>
+</nav>
+<header class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow">YOUR PERSONAL HAIR-CARE SPACE</p>
+    <h1>Know your hair. <span>Care for it naturally.</span></h1>
+    <p>Keep your hair and scalp details in one place and explore a routine that suits your concerns.</p>
+  </div>
+</header>
+<main class="container page-wrap">
+  <div class="row g-4">
+    <section class="col-lg-7">
+      <div class="panel h-100">
+        <div class="section-heading"><div><p class="eyebrow">MY DETAILS</p><h2>Customer profile</h2></div><span class="round-icon">✦</span></div>
+        <div id="notice" class="alert d-none" role="status"></div>
+        <form id="profileForm">
+          <div class="mb-3"><label for="displayName" class="form-label">Display name</label><input id="displayName" class="form-control" maxlength="100" placeholder="Your name"></div>
+          <div class="row g-3">
+            <div class="col-md-6"><label for="hairType" class="form-label">Hair type</label><select id="hairType" class="form-select"><option value="">Choose hair type</option><option>Straight</option><option>Wavy</option><option>Curly</option><option>Coily</option></select></div>
+            <div class="col-md-6"><label for="scalpType" class="form-label">Scalp type</label><select id="scalpType" class="form-select"><option value="">Choose scalp type</option><option>Normal</option><option>Dry</option><option>Oily</option><option>Sensitive</option><option>Combination</option></select></div>
+          </div>
+          <fieldset class="mt-4"><legend class="form-label">What are your hair concerns?</legend>
+            <div class="concern-grid">
+              <label class="concern-option"><input type="checkbox" name="concern" value="Hair fall"><span>Hair fall</span></label>
+              <label class="concern-option"><input type="checkbox" name="concern" value="Dandruff"><span>Dandruff</span></label>
+              <label class="concern-option"><input type="checkbox" name="concern" value="Dryness"><span>Dryness</span></label>
+              <label class="concern-option"><input type="checkbox" name="concern" value="Itchy scalp"><span>Itchy scalp</span></label>
+              <label class="concern-option"><input type="checkbox" name="concern" value="Hair thinning"><span>Hair thinning</span></label>
+              <label class="concern-option"><input type="checkbox" name="concern" value="Slow growth"><span>Slow growth</span></label>
+            </div>
+          </fieldset>
+          <div class="mt-4"><label for="notes" class="form-label">Other notes (optional)</label><textarea id="notes" class="form-control" rows="3" maxlength="1200" placeholder="Add details about your hair-care routine..."></textarea></div>
+          <button class="btn btn-vinya mt-4" type="submit">Save my profile <span>→</span></button>
+        </form>
+      </div>
+    </section>
+    <section class="col-lg-5">
+      <div class="panel recommendation-panel">
+        <p class="eyebrow">MADE FOR YOUR CONCERNS</p><h2>Your hair-care suggestions</h2>
+        <p class="muted">Suggestions update when you select your concerns.</p>
+        <div id="recommendations" class="recommendations"><div class="suggestion"><span>01</span><p>Choose your hair concerns to see simple care suggestions.</p></div></div>
+        <div class="brand-note"><span class="note-leaf">✦</span><div><strong>Inspired by Vinya Ayurveda</strong><p>Explore the brand's traditional hair-oil and herbal hair-care information on its official website.</p><a href="https://www.vinyaayurveda.com.au/" target="_blank" rel="noreferrer">Visit Vinya Ayurveda ↗</a></div></div>
+      </div>
+      <div class="dark-card mt-4"><p class="eyebrow">KEEP YOUR ROUTINE ON TRACK</p><h3>Small steps. Regular records.</h3><p>Save your hair length, observations and treatments on your progress page.</p><a class="btn btn-outline-light" href="/progress">Open hair progress →</a></div>
+    </section>
+  </div>
+  <footer class="site-footer">Vinya Ayurveda · Personal Hair-Care Dashboard · <a href="https://www.vinyaayurveda.com.au/" target="_blank" rel="noreferrer">Official website</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/profile.js"></script>
+</body></html>
