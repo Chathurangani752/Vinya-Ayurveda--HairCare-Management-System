@@ -11,10 +11,44 @@
 }
 
 /* Announcement Top Bar */
+/* Announcement Top Bar Layout */
 .top-bar {
     background-color: var(--brand-dark);
     color: #ffffff;
     font-size: 0.875rem;
+    padding: 8px 16px;
+}
+
+.top-bar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.store-search-form {
+    margin: 0;
+}
+
+.store-search-form .form-control {
+    padding: 4px 10px;
+    min-width: 190px;
+    border-radius: 6px;
+}
+
+.cart-icon-link {
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 /* Custom Gold Accent Buttons */
@@ -74,4 +108,16 @@ footer a {
 
 footer a:hover {
     color: var(--brand-gold);
+}
+
+/* Main Navigation Links on White Navbar */
+.navbar .nav-link {
+    color: var(--brand-dark) !important;
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .nav-link.text-vinya {
+    color: var(--brand-gold) !important;
 }

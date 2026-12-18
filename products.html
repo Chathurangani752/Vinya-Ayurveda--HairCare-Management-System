@@ -22,7 +22,7 @@
             </div>
             <div class="top-actions">
                 <form class="d-flex store-search-form" role="search">
-                    <input class="form-control form-control-sm me-2" type="search" placeholder="Search Store..." aria-label="Search">
+                    <input id="storeSearchInput" class="form-control form-control-sm me-2" type="search" placeholder="Search Store..." aria-label="Search">
                 </form>
                 <a href="cart.html" class="cart-icon-link">
                     🛒 <span class="text-success fw-bold">0</span>
@@ -284,78 +284,35 @@
     <script>
         const API_URL = "http://localhost:8080/api/products";
 
+        const fallbackProducts = [
+            { productName: "VINYA AYURVEDA BUNDLE - VALUE PACK", price: 68.00 },
+            { productName: "VINYA AYURVEDA HAIR OIL - 250ML", price: 40.00 },
+            { productName: "VINYA AYURVEDA HAIR OIL - 100ML", price: 18.00 },
+            { productName: "VINYA AYURVEDA SHAMPOO BAR", price: 22.00 },
+            { productName: "GIFT CARD", price: 100.00 }
+        ];
+
         const productConfig = {
-            "VINYA AYURVEDA BUNDLE - VALUE PACK": {
-                image: "images/bundlePack.jpeg",
-                modalId: "#bundleModal",
-                modalPriceId: "modal-bundle-price",
-                soldOut: true,
-                onSale: false,
-                originalPrice: null
-            },
-            "VINYA AYURVEDA HAIR OIL - 250ML": {
-                image: "images/oilsBottle.jpeg",
-                modalId: "#oil250Modal",
-                modalPriceId: "modal-oil250-price",
-                soldOut: false,
-                onSale: true,
-                originalPrice: 50.00
-            },
-            "VINYA AYURVEDA HAIR OIL - 100ML": {
-                image: "images/hairOil.jpeg",
-                modalId: "#oil100Modal",
-                modalPriceId: "modal-oil100-price",
-                soldOut: false,
-                onSale: true,
-                originalPrice: 22.00
-            },
-            "VINYA AYURVEDA SHAMPOO BAR": {
-                image: "images/soapImage.jpeg",
-                modalId: "#shampooModal",
-                modalPriceId: "modal-shampoo-price",
-                soldOut: true,
-                onSale: false,
-                originalPrice: null
-            },
-            "GIFT CARD": {
-                image: "images/giftVoucher.jpeg",
-                modalId: "#giftModal",
-                modalPriceId: "modal-gift-price",
-                soldOut: false,
-                onSale: false,
-                originalPrice: null
-            }
+            "VINYA AYURVEDA BUNDLE - VALUE PACK": { image: "images/bundlePack.jpeg", modalId: "#bundleModal", modalPriceId: "modal-bundle-price", soldOut: true, onSale: false, originalPrice: null },
+            "VINYA AYURVEDA HAIR OIL - 250ML": { image: "images/oilsBottle.jpeg", modalId: "#oil250Modal", modalPriceId: "modal-oil250-price", soldOut: false, onSale: true, originalPrice: 50.00 },
+            "VINYA AYURVEDA HAIR OIL - 100ML": { image: "images/hairOil.jpeg", modalId: "#oil100Modal", modalPriceId: "modal-oil100-price", soldOut: false, onSale: true, originalPrice: 22.00 },
+            "VINYA AYURVEDA SHAMPOO BAR": { image: "images/soapImage.jpeg", modalId: "#shampooModal", modalPriceId: "modal-shampoo-price", soldOut: true, onSale: false, originalPrice: null },
+            "GIFT CARD": { image: "images/giftVoucher.jpeg", modalId: "#giftModal", modalPriceId: "modal-gift-price", soldOut: false, onSale: false, originalPrice: null }
         };
 
-        function formatAU(amount) {
-            return `AU$${Number(amount).toFixed(2)}`;
-        }
+        let allProducts = [];
+        const formatAU = (amount) => `AU$${Number(amount).toFixed(2)}`;
 
         function buildProductCard(product) {
             const nameKey = (product.productName || "").toUpperCase().trim();
-            const cfg = productConfig[nameKey] || {
-                image: "images/hairOil.jpeg",
-                modalId: "#oil100Modal",
-                modalPriceId: null,
-                soldOut: false,
-                onSale: false,
-                originalPrice: null
-            };
-
+            const cfg = productConfig[nameKey] || { image: "images/hairOil.jpeg", modalId: "#oil100Modal", modalPriceId: null, soldOut: false, onSale: false, originalPrice: null };
             const currentPriceText = formatAU(product.price);
 
-            if (cfg.modalPriceId) {
-                const modalPriceEl = document.getElementById(cfg.modalPriceId);
-                if (modalPriceEl) {
-                    modalPriceEl.textContent = currentPriceText;
-                }
+            if (cfg.modalPriceId && document.getElementById(cfg.modalPriceId)) {
+                document.getElementById(cfg.modalPriceId).textContent = currentPriceText;
             }
 
-            let topBadge = "";
-            let middleStatus = "";
-            let priceBlock = "";
-            let buttonHtml = "";
-
+            let topBadge = "", middleStatus = "", priceBlock = "", buttonHtml = "";
             if (cfg.soldOut) {
                 topBadge = `<span class="badge bg-secondary position-absolute top-0 start-0 m-3 px-3 py-2">SOLD OUT</span>`;
                 middleStatus = `<span class="badge bg-danger w-50 mx-auto my-2 py-2">Out of Stock</span>`;
@@ -363,15 +320,8 @@
                 buttonHtml = `<button class="btn btn-outline-secondary w-100 py-2" data-bs-toggle="modal" data-bs-target="${cfg.modalId}">View Details</button>`;
             } else if (cfg.onSale) {
                 topBadge = `<span class="badge bg-dark position-absolute top-0 end-0 m-3 px-3 py-2">ON SALE</span>`;
-                const strikeHtml = cfg.originalPrice
-                    ? `<span class="text-muted text-decoration-line-through ms-2">${formatAU(cfg.originalPrice)}</span>`
-                    : "";
-                priceBlock = `
-                    <div class="my-2">
-                        <span class="fw-bold text-vinya fs-5">${currentPriceText}</span>
-                        ${strikeHtml}
-                    </div>
-                `;
+                const strikeHtml = cfg.originalPrice ? `<span class="text-muted text-decoration-line-through ms-2">${formatAU(cfg.originalPrice)}</span>` : "";
+                priceBlock = `<div class="my-2"><span class="fw-bold text-vinya fs-5">${currentPriceText}</span>${strikeHtml}</div>`;
                 buttonHtml = `<button class="btn btn-vinya w-100 py-2 mt-auto" data-bs-toggle="modal" data-bs-target="${cfg.modalId}">Buy Now</button>`;
             } else {
                 priceBlock = `<h5 class="fw-bold text-vinya my-2">${currentPriceText}</h5>`;
@@ -395,38 +345,118 @@
             return col;
         }
 
-        async function loadProductsFromBackend() {
+        function renderFilteredProducts(query = "") {
             const grid = document.getElementById("products-grid");
+            const clean = query.trim().toLowerCase();
+            const filtered = clean ? allProducts.filter(p => (p.productName || "").toLowerCase().includes(clean)) : allProducts;
 
+            grid.innerHTML = filtered.length
+                ? ""
+                : `<div class="col-12 text-center py-4"><p class="text-muted">No matching products found for "<strong>${query}</strong>".</p></div>`;
+
+            filtered.forEach(p => grid.appendChild(buildProductCard(p)));
+        }
+
+        async function loadProductsFromBackend() {
             try {
-                const response = await fetch(API_URL);
-                if (!response.ok) {
-                    throw new Error(`Server returned ${response.status}`);
-                }
+                const res = await fetch(API_URL);
+                if (!res.ok) throw new Error(res.status);
+                const data = await res.json();
+                allProducts = Array.isArray(data) && data.length ? data : fallbackProducts;
+            } catch {
+                allProducts = fallbackProducts;
+            }
 
-                const products = await response.json();
-                grid.innerHTML = "";
+            const initialQuery = new URLSearchParams(window.location.search).get("search") || "";
+            const searchInput = document.getElementById("storeSearchInput");
+            const searchForm = document.querySelector(".store-search-form");
 
-                if (!Array.isArray(products) || products.length === 0) {
-                    grid.innerHTML = `<div class="col-12 text-center py-4"><p class="text-muted">No products found in database.</p></div>`;
-                    return;
-                }
+            if (searchInput && initialQuery) searchInput.value = initialQuery;
+            renderFilteredProducts(initialQuery);
 
-                products.forEach((product) => {
-                    grid.appendChild(buildProductCard(product));
+            if (searchInput) searchInput.addEventListener("input", () => renderFilteredProducts(searchInput.value));
+            if (searchForm && searchInput) {
+                searchForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    renderFilteredProducts(searchInput.value);
                 });
-            } catch (err) {
-                console.error("Error loading products:", err);
-                grid.innerHTML = `
-                    <div class="col-12 text-center py-4">
-                        <p class="text-danger">Could not load products from backend (http://localhost:8080/api/products). Please make sure Spring Boot is running.</p>
-                    </div>
-                `;
             }
         }
 
         document.addEventListener("DOMContentLoaded", loadProductsFromBackend);
     </script>
+    <script>
+  (function () {
+    const CART_KEY = "vinyaCart";
+
+    function readCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function updateProductsBadge() {
+      const items = readCart();
+      const totalQty = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+      const badge = document.querySelector(".cart-icon-link span");
+      if (badge) {
+        badge.textContent = String(totalQty);
+      }
+    }
+
+    function addModalItemToCart(btn) {
+      const modal = btn.closest(".modal");
+      if (!modal) return;
+
+      const titleEl = modal.querySelector("h4");
+      let name = titleEl ? titleEl.textContent.trim() : "Vinya Ayurveda Product";
+
+      let price = 0;
+      if (modal.id === "giftModal") {
+        const selected50 = modal.querySelector("#g50");
+        const is50 = selected50 && selected50.checked;
+        price = is50 ? 50.0 : 100.0;
+        name = `${name} (${is50 ? "AU$50.00" : "AU$100.00"})`;
+      } else {
+        const priceEl = modal.querySelector("[id^='modal-']");
+        const match = (priceEl ? priceEl.textContent : modal.innerText).match(/(\d+(?:\.\d{1,2})?)/);
+        price = match ? parseFloat(match[1]) : 0;
+      }
+
+      const qtyInput = modal.querySelector('input[type="number"]');
+      const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
+
+      const id = `${modal.id}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      const cart = readCart();
+      const existing = cart.find((item) => item.id === id);
+
+      if (existing) {
+        existing.qty = (Number(existing.qty) || 1) + qty;
+      } else {
+        cart.push({ id, name, price, qty });
+      }
+
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateProductsBadge();
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.textContent.trim().toLowerCase() === "add to bag") {
+        addModalItemToCart(btn);
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", updateProductsBadge);
+    updateProductsBadge();
+  })();
+</script>
+
 </body>
 </html>
                 

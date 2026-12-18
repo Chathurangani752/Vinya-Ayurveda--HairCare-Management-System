@@ -40,6 +40,30 @@
 
     <!-- TOP CONTACT BAR -->
     <div class="bg-black text-gray-200 text-xs py-2 px-4 text-center">
+        <!-- Admin Login Gate (show before adminShell until logged in) -->
+<div id="adminLoginGate" class="max-w-md mx-auto my-12 px-4">
+    <div class="bg-white border rounded-xl p-6 shadow-sm">
+        <h2 class="text-xl font-bold mb-1">Admin Login</h2>
+        <p class="text-xs text-gray-500 mb-4">Sign in with administrator credentials to manage Vinya Ayurveda.</p>
+        <div id="adminLoginError" class="text-sm text-red-600 mb-3"></div>
+        <form id="adminLoginForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Email</label>
+                <input id="adminEmail" type="email" required value="admin@vinya.lk"
+                       class="w-full border rounded-lg p-2.5">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Password</label>
+                <input id="adminPassword" type="password" required
+                       class="w-full border rounded-lg p-2.5">
+            </div>
+            <button type="submit"
+                    class="w-full bg-brandGold hover:bg-brandGoldHover text-white py-2.5 rounded-lg font-semibold">
+                Login to Admin Panel
+            </button>
+        </form>
+    </div>
+</div>
         Phone: +61 460 715 528 |
         vinyaayurvedahairoil@gmail.com
     </div>
@@ -642,234 +666,177 @@
 
     <!-- JAVASCRIPT -->
     <script>
-        // Change the visible dashboard section.
-        function showSection(sectionId) {
-            document.querySelectorAll('.admin-section').forEach(section => {
-                section.classList.add('hidden');
+    const API_BASE = 'http://localhost:8080/api';
+    const ADMIN_SESSION_KEY = 'vinyaAdminSession';
+
+    function getAdminToken() {
+        try { return JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null')?.token || ''; }
+        catch { return ''; }
+    }
+
+    function adminHeaders(extra = {}) {
+        const token = getAdminToken();
+        return { ...extra, ...(token ? { 'X-Admin-Token': token } : {}) };
+    }
+
+    function showSection(sectionId) {
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(sectionId)?.classList.remove('hidden');
+        document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('bg-amber-50', 'text-brandGold', 'font-semibold'));
+        const names = ['dashboard', 'customers', 'products', 'rules'];
+        const idx = names.indexOf(sectionId);
+        const btns = document.querySelectorAll('.nav-button');
+        if (idx !== -1 && btns[idx]) btns[idx].classList.add('bg-amber-50', 'text-brandGold', 'font-semibold');
+    }
+
+    function addCell(row, value) {
+        const cell = document.createElement('td');
+        cell.className = 'p-4 align-top';
+        cell.textContent = value ?? '';
+        row.appendChild(cell);
+    }
+
+    function showLoginGate(show) {
+        const gate = document.getElementById('adminLoginGate');
+        const shell = document.querySelector('.max-w-screen-2xl.mx-auto.md\\:flex');
+        if (gate) gate.classList.toggle('hidden', !show);
+        if (shell) shell.classList.toggle('hidden', show);
+    }
+
+    document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('adminLoginError');
+        err.textContent = '';
+        try {
+            const res = await fetch(`${API_BASE}/admin/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: document.getElementById('adminEmail').value.trim(),
+                    password: document.getElementById('adminPassword').value
+                })
             });
-
-            document.getElementById(sectionId).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-button').forEach(button => {
-                button.classList.remove(
-                    'bg-amber-50',
-                    'text-brandGold',
-                    'font-semibold'
-                );
-            });
-
-            const buttons = document.querySelectorAll('.nav-button');
-            const sectionNames = [
-                'dashboard',
-                'customers',
-                'products',
-                'rules'
-            ];
-
-            const index = sectionNames.indexOf(sectionId);
-
-            if (index !== -1) {
-                buttons[index].classList.add(
-                    'bg-amber-50',
-                    'text-brandGold',
-                    'font-semibold'
-                );
-            }
+            if (!res.ok) { err.textContent = 'Invalid admin credentials.'; return; }
+            const data = await res.json();
+            localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(data));
+            await initAdmin();
+        } catch {
+            err.textContent = 'Cannot reach backend on localhost:8080.';
         }
+    });
 
-        // Demonstration data only.
-        // Replace these arrays with API data when the backend is ready.
-        const customers = [
-            { id: 'C001', name: 'Sample Customer 1',
-              email: 'customer1@example.com', status: 'Active' },
-            { id: 'C002', name: 'Sample Customer 2',
-              email: 'customer2@example.com', status: 'Active' },
-            { id: 'C003', name: 'Sample Customer 3',
-              email: 'customer3@example.com', status: 'Inactive' }
-        ];
+    async function loadStats() {
+        const res = await fetch(`${API_BASE}/admin/stats`, { headers: adminHeaders() });
+        if (res.status === 401) { localStorage.removeItem(ADMIN_SESSION_KEY); showLoginGate(true); return; }
+        if (!res.ok) return;
+        const s = await res.json();
+        document.getElementById('customerCount').textContent = s.customersCount ?? 0;
+        document.getElementById('productCount').textContent = s.productsCount ?? 0;
+        document.getElementById('assessmentCount').textContent = s.profilesCount ?? 0;
+        document.getElementById('ruleCount').textContent = s.rulesCount ?? 0;
+    }
 
-        let products = [
-            {
-                name: 'Bhringraj & Neem Hair Oil',
-                category: 'Hair Oil',
-                price: 34.99,
-                status: 'Active',
-                description: 'Example hair oil product.'
-            },
-            {
-                name: 'Amla & Brahmi Hair Tonic',
-                category: 'Hair Oil',
-                price: 38.50,
-                status: 'Active',
-                description: 'Example hair-care product.'
-            },
-            {
-                name: 'Natural Shampoo Bar',
-                category: 'Shampoo Bar',
-                price: 19.99,
-                status: 'Active',
-                description: 'Example shampoo bar.'
-            }
-        ];
+    async function loadCustomers() {
+        const res = await fetch(`${API_BASE}/admin/customers`, { headers: adminHeaders() });
+        if (!res.ok) return;
+        const list = await res.json();
+        const table = document.getElementById('customerTable');
+        table.replaceChildren();
+        (list || []).forEach(c => {
+            const row = document.createElement('tr');
+            addCell(row, c.id);
+            addCell(row, c.fullName || c.name || '-');
+            addCell(row, c.email || '-');
+            addCell(row, c.status || 'Active');
+            table.appendChild(row);
+        });
+    }
 
-        let rules = [
-            {
-                condition: 'Dry and Flaky',
-                recommendation: 'Hair Oil',
-                explanation: 'Consider a suitable hair-care routine for a dry scalp.'
-            },
-            {
-                condition: 'Oily and Greasy',
-                recommendation: 'Shampoo Bar',
-                explanation: 'Consider a suitable cleansing routine.'
-            },
-            {
-                condition: 'Sensitive / Itchy',
-                recommendation: 'Professional Guidance',
-                explanation: 'Seek qualified advice if irritation persists.'
-            }
-        ];
+    async function loadProducts() {
+        const res = await fetch(`${API_BASE}/products`);
+        if (!res.ok) return;
+        const list = await res.json();
+        const table = document.getElementById('productTable');
+        table.replaceChildren();
+        (list || []).forEach(p => {
+            const row = document.createElement('tr');
+            addCell(row, p.productName || p.name || '');
+            addCell(row, p.productType || p.category || 'Hair Care');
+            addCell(row, '$' + Number(p.price || 0).toFixed(2));
+            addCell(row, p.active === false ? 'Inactive' : (p.status || 'Active'));
+            table.appendChild(row);
+        });
+    }
 
-        // Safely create a table cell using text, not HTML strings.
-        function addCell(row, value) {
-            const cell = document.createElement('td');
-            cell.className = 'p-4 align-top';
-            cell.textContent = value;
-            row.appendChild(cell);
-        }
+    async function loadRules() {
+        const res = await fetch(`${API_BASE}/admin/rules`);
+        if (!res.ok) return;
+        const list = await res.json();
+        const table = document.getElementById('ruleTable');
+        table.replaceChildren();
+        (list || []).forEach(r => {
+            const row = document.createElement('tr');
+            addCell(row, `${r.scalpCondition} / ${r.hairConcern}`);
+            addCell(row, r.professionalCareRequired ? 'Professional Guidance' : r.recommendedRoutine);
+            addCell(row, r.explanation);
+            table.appendChild(row);
+        });
+    }
 
-        function renderCustomers() {
-            const table = document.getElementById('customerTable');
-            table.replaceChildren();
+    document.getElementById('productForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('productMessage');
+        const payload = {
+    productName: document.getElementById('productName').value.trim(),
+    productType: document.getElementById('productCategory').value,
+    price: Number(document.getElementById('productPrice').value),
+    description: document.getElementById('productDescription').value.trim()
+};
+        const res = await fetch(`${API_BASE}/products`, {
+            method: 'POST',
+            headers: adminHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(payload)
+        });
+        msg.textContent = res.ok ? 'Product saved to MySQL.' : 'Failed to save product (check admin login).';
+        if (res.ok) { e.target.reset(); await loadProducts(); await loadStats(); }
+    });
 
-            customers.forEach(customer => {
-                const row = document.createElement('tr');
+    document.getElementById('ruleForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('ruleMessage');
+        const cond = document.getElementById('ruleCondition').value;
+        const rec = document.getElementById('ruleRecommendation').value;
+        const exp = document.getElementById('ruleExplanation').value.trim();
+        const payload = {
+            ruleName: `${cond} Rule`,
+            scalpCondition: cond,
+            hairConcern: cond,
+            recommendedRoutine: rec,
+            recommendedProduct: rec === 'Professional Guidance' ? 'Consult Specialist' : rec,
+            explanation: exp,
+            professionalCareRequired: rec === 'Professional Guidance',
+            active: true
+        };
+        const res = await fetch(`${API_BASE}/admin/rules`, {
+            method: 'POST',
+            headers: adminHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(payload)
+        });
+        msg.textContent = res.ok ? 'Rule saved to MySQL.' : 'Failed to save rule (check admin login).';
+        if (res.ok) { e.target.reset(); await loadRules(); await loadStats(); }
+    });
 
-                addCell(row, customer.id);
-                addCell(row, customer.name);
-                addCell(row, customer.email);
-                addCell(row, customer.status);
+    async function initAdmin() {
+        if (!getAdminToken()) { showLoginGate(true); return; }
+        showLoginGate(false);
+        await loadStats();
+        await loadCustomers();
+        await loadProducts();
+        await loadRules();
+        
+    }
 
-                table.appendChild(row);
-            });
-
-            document.getElementById('customerCount').textContent =
-                customers.length;
-        }
-
-        function renderProducts() {
-            const table = document.getElementById('productTable');
-            table.replaceChildren();
-
-            products.forEach(product => {
-                const row = document.createElement('tr');
-
-                addCell(row, product.name);
-                addCell(row, product.category);
-                addCell(row, '$' + Number(product.price).toFixed(2));
-                addCell(row, product.status);
-
-                table.appendChild(row);
-            });
-
-            document.getElementById('productCount').textContent =
-                products.length;
-        }
-
-        function renderRules() {
-            const table = document.getElementById('ruleTable');
-            table.replaceChildren();
-
-            rules.forEach(rule => {
-                const row = document.createElement('tr');
-
-                addCell(row, rule.condition);
-                addCell(row, rule.recommendation);
-                addCell(row, rule.explanation);
-
-                table.appendChild(row);
-            });
-
-            document.getElementById('ruleCount').textContent =
-                rules.length;
-        }
-
-        // Add a product to the current demo page.
-        document.getElementById('productForm').addEventListener(
-            'submit', function(event) {
-                event.preventDefault();
-
-                const name =
-                    document.getElementById('productName').value.trim();
-
-                const description =
-                    document.getElementById('productDescription').value.trim();
-
-                const price =
-                    Number(document.getElementById('productPrice').value);
-
-                if (!name || !description ||
-                    !Number.isFinite(price) || price < 0) {
-                    document.getElementById('productMessage').textContent =
-                        'Please enter valid product details.';
-                    return;
-                }
-
-                products.push({
-                    name: name,
-                    category:
-                        document.getElementById('productCategory').value,
-                    price: price,
-                    status:
-                        document.getElementById('productStatus').value,
-                    description: description
-                });
-
-                renderProducts();
-
-                document.getElementById('productMessage').textContent =
-                    'Product added to the demo list.';
-
-                this.reset();
-            }
-        );
-
-        // Add a recommendation rule to the current demo page.
-        document.getElementById('ruleForm').addEventListener(
-            'submit', function(event) {
-                event.preventDefault();
-
-                const explanation =
-                    document.getElementById('ruleExplanation').value.trim();
-
-                if (!explanation) {
-                    document.getElementById('ruleMessage').textContent =
-                        'Please enter an explanation.';
-                    return;
-                }
-
-                rules.push({
-                    condition:
-                        document.getElementById('ruleCondition').value,
-                    recommendation:
-                        document.getElementById('ruleRecommendation').value,
-                    explanation: explanation
-                });
-
-                renderRules();
-
-                document.getElementById('ruleMessage').textContent =
-                    'Rule added to the demo list.';
-
-                this.reset();
-            }
-        );
-
-        // Load the example information.
-        renderCustomers();
-        renderProducts();
-        renderRules();
-    </script>
-
+    document.addEventListener('DOMContentLoaded', initAdmin);
+</script>
 </body>
 </html>

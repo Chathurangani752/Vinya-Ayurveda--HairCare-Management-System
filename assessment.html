@@ -1,207 +1,302 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair &amp; Scalp Assessment - Vinya Ayurveda</title>
 
-    <title>Hair & Scalp Assessment | Vinya Ayurveda</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Custom Project Stylesheet -->
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .quiz-progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #ece6d8;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .quiz-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #c29227;
+            transition: width 0.25s ease;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1.25rem 0;
+        }
+        .quiz-option-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid #dcd5c5;
+            border-radius: 10px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .quiz-option-item:hover {
+            border-color: #c29227;
+            background-color: #fbf9f4;
+        }
+        .quiz-option-item input[type="radio"] {
+            accent-color: #c29227;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+    </style>
+
     <script src="assessment.js" defer></script>
 </head>
-
 <body>
 
-    <!-- TOP CONTACT BAR -->
+    <!-- 1. Top Announcement Bar -->
     <div class="top-bar">
         <div class="top-bar-inner">
-
             <div class="contact-info">
-                Phone: +61 460 715 528 |
-                Email: vinyaayurvedahairoil@gmail.com
+                Phone: +61 460 715 528 | Email: vinyaayurvedahairoil@gmail.com
             </div>
-
             <div class="top-actions">
-
-                <form class="store-search" role="search"
-                      onsubmit="event.preventDefault();">
-                    <svg width="18" height="18" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="2" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.35-4.35"></path>
-                    </svg>
-
-                    <input type="search"
-                           placeholder="Search Store..."
-                           aria-label="Search Store">
+                <form class="d-flex store-search-form" role="search" onsubmit="event.preventDefault();">
+                    <input class="form-control form-control-sm me-2" type="search" placeholder="Search Store..." aria-label="Search">
                 </form>
-
-                <a href="cart.html" class="cart-link"
-                   aria-label="Shopping cart, 0 items">
-
-                    <svg width="24" height="24" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round"
-                         stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.5 13h12l3-9H6"></path>
-                    </svg>
-
-                    <span class="cart-count">0</span>
+                <a href="cart.html" class="cart-icon-link" aria-label="Shopping cart">
+                    🛒 <span class="text-success fw-bold cart-count">0</span>
                 </a>
-
             </div>
         </div>
     </div>
 
-
-    <!-- WEBSITE HEADER -->
-    <header class="site-header">
-
-        <div class="header-inner">
-
-            <a href="index.html" class="brand">
-
-                <img src="images/vinya-logo.png"
-                     alt="Vinya Ayurveda Logo"
-                     class="brand-logo">
-
-                <span class="brand-name">Vinya Ayurveda</span>
-
+    <!-- 2. Main Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-3 text-vinya" href="index.html">
+                <img src="images/logo.jpeg" alt="Vinya Ayurveda Logo" class="me-2 rounded-circle style-logo" style="height: 60px; width: 60px; object-fit: cover;">
+                <span>Vinya Ayurveda</span>
             </a>
-
-            <nav class="main-nav" aria-label="Main navigation">
-
-                <a href="index.html">HOME</a>
-
-                <a href="assessment.html"
-                   class="active"
-                   aria-current="page">HAIR QUIZ</a>
-
-                <a href="recommendation.html">RECOMMENDATIONS</a>
-
-                <a href="progress.html">PROGRESS TRACKER</a>
-
-                <a href="shop.html">SHOP ONLINE</a>
-
-                <a href="contact.html">CONTACT</a>
-
-            </nav>
-
-            <a href="login.html" class="login-btn">LOGIN</a>
-
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link active text-vinya" href="assessment.html">HAIR QUIZ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendation.html">RECOMMENDATIONS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="progress.html">PROGRESS TRACKER</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">SHOP ONLINE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                </ul>
+                <a class="btn btn-vinya px-4" href="login.html">LOGIN</a>
+            </div>
         </div>
-    </header>
+    </nav>
 
-
-    <!-- MAIN CONTENT -->
-    <main class="page-container">
-
-        <section class="intro">
-
-            <span class="eyebrow">PERSONALIZED HAIR CARE</span>
-
-            <h1>Discover Your Hair Care Needs</h1>
-
-            <p>
-                Every hair type is unique. Complete our simple
-                hair and scalp assessment to discover a
-                personalized hair-care routine suited to your
-                individual needs and goals.
-            </p>
-
-        </section>
-
-
-        <!-- ASSESSMENT CARD -->
-        <section class="assessment-card"
-                 aria-labelledby="questionTitle">
-
-            <div class="progress-info">
-
-                <span id="questionNumber">Question 1 of 6</span>
-
-                <span id="progressPercent">0%</span>
-
+    <!-- 3. Main Assessment Content -->
+    <section class="bg-warm py-5">
+        <div class="container">
+            <div class="text-center max-w-2xl mx-auto mb-5">
+                <span class="badge badge-soft px-3 py-2 mb-2">PERSONALIZED HAIR CARE</span>
+                <h1 class="fw-bold display-6">Discover Your Hair Care Needs</h1>
+                <p class="text-muted mx-auto" style="max-width: 680px;">
+                    Every hair type is unique. Complete our simple hair and scalp assessment to discover a personalized hair-care routine suited to your individual needs and goals.
+                </p>
             </div>
 
-            <!-- PROGRESS BAR -->
-            <div class="progress-track"
-                 id="progressTrack"
-                 role="progressbar"
-                 aria-label="Assessment completion"
-                 aria-valuemin="0"
-                 aria-valuemax="100"
-                 aria-valuenow="0">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="panel" aria-labelledby="questionTitle">
+                        <div class="d-flex justify-content-between align-items-center small fw-semibold text-muted mb-2">
+                            <span id="questionNumber">Question 1 of 6</span>
+                            <span id="progressPercent" class="text-vinya fw-bold">0%</span>
+                        </div>
 
-                <div class="progress-fill" id="progressFill"></div>
+                        <div class="quiz-progress-track"
+                             id="progressTrack"
+                             role="progressbar"
+                             aria-label="Assessment completion"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0">
+                            <div class="quiz-progress-fill" id="progressFill"></div>
+                        </div>
 
+                        <h2 id="questionTitle" class="h4 fw-bold mb-2">
+                            Loading assessment question...
+                        </h2>
+
+                        <p class="text-muted small mb-3">
+                            Please select the option that best describes your hair or scalp condition.
+                        </p>
+
+                        <div id="answerOptions"
+                             class="quiz-options options"
+                             role="group"
+                             aria-labelledby="questionTitle">
+                        </div>
+
+                        <p id="errorMessage" class="text-danger small fw-semibold mt-2" role="alert"></p>
+
+                        <div class="d-flex flex-wrap justify-content-between gap-3 mt-4 pt-3 border-top">
+                            <button type="button"
+                                    id="backBtn"
+                                    class="btn btn-outline-dark px-4 py-2"
+                                    disabled>
+                                ← Previous Question
+                            </button>
+
+                            <button type="button"
+                                    id="nextBtn"
+                                    class="btn btn-vinya px-4 py-2">
+                                Next Question →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mt-4 small text-muted">
+                        <strong>Important:</strong> This assessment provides general cosmetic hair-care guidance based on your answers. It is not intended to diagnose, prevent, or treat any medical condition.
+                    </div>
+                </div>
             </div>
+        </div>
+    </section>
 
-            <!-- QUESTION -->
-            <h2 id="questionTitle">
-                Loading assessment question...
-            </h2>
-
-            <p class="question-help">
-                Please select the option that best describes
-                your hair or scalp condition.
-            </p>
-
-            <!-- ANSWER OPTIONS -->
-            <div id="answerOptions"
-                 class="options"
-                 role="group"
-                 aria-labelledby="questionTitle">
+    <!-- 4. Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <h5 class="fw-bold text-vinya mb-3">Vinya Ayurveda</h5>
+                    <p class="small">Smart Hair-Care Assessment and Progress Management System. Combining natural Ayurvedic tradition with personalized diagnostic care.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="assessment.html">Take Assessment</a></li>
+                        <li class="mb-2"><a href="recommendation.html">Recommendations</a></li>
+                        <li class="mb-2"><a href="progress.html">Progress Tracker</a></li>
+                        <li class="mb-2"><a href="products.html">Shop Online</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <p class="small mb-2">Phone: +61 460 715 528</p>
+                    <p class="small mb-2">Email: vinyaayurvedahairoil@gmail.com</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">Our Locations</h5>
+                    <ul class="list-unstyled small text-light">
+                        <li class="mb-2">📍 Stores in Australia</li>
+                        <li class="mb-2">📍 Stores in New Zealand</li>
+                        <li class="mb-2 text-vinya fw-semibold">✨ Coming up in Sri Lanka</li>
+                    </ul>
+                </div>
             </div>
-
-            <!-- ERROR MESSAGE -->
-            <p id="errorMessage" class="error" role="alert"></p>
-
-            <!-- NAVIGATION BUTTONS -->
-            <div class="navigation-buttons">
-
-                <button type="button"
-                        id="backBtn"
-                        class="btn btn-outline"
-                        disabled>
-                    ← Previous Question
-                </button>
-
-                <button type="button"
-                        id="nextBtn"
-                        class="btn btn-primary">
-                    Next Question →
-                </button>
-
+            <hr class="mt-4 border-secondary">
+            <div class="text-center small">
+                © 2026 Vinya Ayurveda. All rights reserved. Developed by Group 21 - Team Tetro.
             </div>
-
-        </section>
-
-
-        <!-- DISCLAIMER -->
-        <p class="disclaimer">
-            <strong>Important:</strong>
-            This assessment provides general cosmetic hair-care
-            guidance based on your answers. It is not intended
-            to diagnose, prevent, or treat any medical condition.
-        </p>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>
-            &copy; 2026 Vinya Ayurveda |
-            Smart Hair-Care Assessment and
-            Progress Management System
-        </p>
+        </div>
     </footer>
 
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Backend Sync for Hair Quiz -->
+    <script>
+        (function () {
+            const HAIRCARE_API = "http://localhost:8080/api/haircare";
+
+            function getCurrentUser() {
+                try {
+                    return JSON.parse(localStorage.getItem("vinyaCurrentUser") || "null");
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            async function syncProfileFromBackend() {
+                const user = getCurrentUser();
+                if (!user || !user.email) return;
+
+                try {
+                    const res = await fetch(`${HAIRCARE_API}/profile?email=${encodeURIComponent(user.email)}`, {
+                        headers: { "X-Customer-Email": user.email }
+                    });
+                    if (!res.ok) return;
+                    const profile = await res.json();
+                    if (profile && (profile.hairType || profile.scalpType || profile.concerns)) {
+                        localStorage.setItem("vinyaHairProfile", JSON.stringify({
+                            hairConcern: profile.concerns || user.hairType || "Hair Fall & Thinning",
+                            scalpCondition: profile.scalpType || "Normal",
+                            hairGoal: profile.hairType || "Healthy Growth",
+                            notes: profile.notes || ""
+                        }));
+                    }
+                } catch (e) {}
+            }
+
+            async function saveQuizProfileToBackend() {
+                const user = getCurrentUser();
+                if (!user || !user.email) return;
+
+                const selected = document.querySelector('#answerOptions input[type="radio"]:checked');
+                const qTitle = (document.getElementById("questionTitle")?.textContent || "").trim();
+                const savedRoutineRaw =
+                    localStorage.getItem("vinyaSavedRoutine") ||
+                    localStorage.getItem("savedRoutine") ||
+                    localStorage.getItem("recommendationResult");
+
+                let routineSummary = selected ? selected.value : "Completed Hair Quiz";
+                if (savedRoutineRaw) {
+                    try {
+                        const parsed = JSON.parse(savedRoutineRaw);
+                        routineSummary = parsed.title || parsed.routineTitle || parsed.routine || routineSummary;
+                    } catch (e) {}
+                }
+
+                const existing = JSON.parse(localStorage.getItem("vinyaHairProfile") || "{}");
+                const payload = {
+                    customerEmail: user.email.trim().toLowerCase(),
+                    displayName: user.fullName || user.email,
+                    hairType: existing.hairGoal || "Ayurvedic Routine",
+                    scalpType: existing.scalpCondition || "Normal",
+                    concerns: existing.hairConcern || (user.hairType || routineSummary),
+                    notes: `Quiz last step: ${qTitle} | Selection: ${routineSummary}`
+                };
+
+                try {
+                    await fetch(`${HAIRCARE_API}/profile`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-Customer-Email": user.email.trim().toLowerCase()
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (e) {}
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                syncProfileFromBackend();
+                const nextBtn = document.getElementById("nextBtn");
+                if (nextBtn) {
+                    nextBtn.addEventListener("click", () => {
+                        setTimeout(saveQuizProfileToBackend, 350);
+                    });
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

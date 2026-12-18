@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker - Vinya Ayurveda</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="contact-info">
+                Phone: +61 460 715 528 | Email: vinyaayurvedahairoil@gmail.com
+            </div>
+            <div class="top-actions">
+                <a href="cart.html" class="cart-icon-link">
+                    🛒 <span id="topCartCount" class="text-success fw-bold">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-3 text-vinya" href="index.html">
+                <img src="images/logo.jpeg" alt="Vinya Ayurveda Logo" class="me-2 rounded-circle style-logo" style="height: 60px; width: 60px; object-fit: cover;">
+                <span>Vinya Ayurveda</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="assessment.html">HAIR QUIZ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendation.html">RECOMMENDATIONS</a></li>
+                    <li class="nav-item"><a class="nav-link active text-vinya" href="progress.html">PROGRESS TRACKER</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">SHOP ONLINE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                </ul>
+                <a id="navAuthBtn" class="btn btn-vinya px-4" href="login.html">LOGIN</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="bg-warm py-5">
+        <div class="container">
+            <div class="mb-4">
+                <span class="badge badge-soft px-3 py-2 mb-2">PERSONALIZED JOURNEY</span>
+                <h2 class="fw-bold mb-1">My Hair Profile &amp; Progress Tracker</h2>
+                <p class="text-muted small mb-0">Track hair growth as a smooth curve, monitor hair fall levels, and sync with MySQL.</p>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="panel mb-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-soft px-2 py-1">CUSTOMER HAIR PROFILE</span>
+                            <button type="button" id="toggleEditProfileBtn" class="btn btn-outline-dark btn-sm">Edit Profile</button>
+                        </div>
+                        <h5 class="fw-bold mb-1" id="profileUserName">Guest User</h5>
+                        <p class="small text-muted mb-3" id="profileUserEmail">
+                            Not logged in — <a href="login.html" class="text-vinya fw-semibold">Login</a> or <a href="register.html" class="text-vinya fw-semibold">Register</a>.
+                        </p>
+
+                        <div class="row g-2 small">
+                            <div class="col-sm-4">
+                                <div class="p-2 rounded border bg-light">
+                                    <div class="text-muted">Hair Type</div>
+                                    <div class="fw-bold" id="dispHairType">Not set</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="p-2 rounded border bg-light">
+                                    <div class="text-muted">Scalp Type</div>
+                                    <div class="fw-bold" id="dispScalpType">Normal</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="p-2 rounded border bg-light">
+                                    <div class="text-muted">Concerns</div>
+                                    <div class="fw-bold" id="dispConcerns">Hair Fall</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="editProfileForm" class="row g-2 mt-2 d-none">
+                            <div class="col-sm-4">
+                                <label class="form-label small mb-1">Hair Type</label>
+                                <select id="editHairType" class="form-select form-select-sm">
+                                    <option value="Straight">Straight</option>
+                                    <option value="Wavy">Wavy</option>
+                                    <option value="Curly">Curly</option>
+                                    <option value="Coily">Coily</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="form-label small mb-1">Scalp Type</label>
+                                <select id="editScalpType" class="form-select form-select-sm">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Dry">Dry</option>
+                                    <option value="Oily">Oily</option>
+                                    <option value="Sensitive">Sensitive</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="form-label small mb-1">Concerns</label>
+                                <input type="text" id="editConcerns" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small mb-1">Profile Notes</label>
+                                <input type="text" id="editProfileNotes" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-12 mt-2">
+                                <button type="submit" class="btn btn-vinya btn-sm px-3">Save Profile</button>
+                                <button type="button" id="cancelEditProfileBtn" class="btn btn-outline-secondary btn-sm ms-1">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <span class="badge badge-soft px-2 py-1 mb-2">SAVED ROUTINE</span>
+                        <h6 class="fw-bold mb-1" id="savedRoutineName">No Saved Routine Yet</h6>
+                        <p class="small text-muted mb-3" id="savedRoutineDesc">
+                            Complete the Hair &amp; Scalp Assessment to view your care plan here.
+                        </p>
+                        <a href="assessment.html" class="btn btn-outline-dark btn-sm">Take / Retake Hair Quiz</a>
+                        <a href="recommendation.html" class="btn btn-vinya btn-sm ms-2">View Recommendations</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form + Charts -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="panel h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0">Add a Progress Record</h5>
+                            <span class="badge bg-warning text-dark" id="syncStatusBadge">Checking DB...</span>
+                        </div>
+                        <div id="progressAlert"></div>
+
+                        <form id="progressForm">
+                            <div class="mb-3">
+                                <label for="recordDate" class="form-label small fw-semibold">Record Date</label>
+                                <input type="date" id="recordDate" class="form-control" required>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="hairLengthCm" class="form-label small fw-semibold">Hair Length (cm)</label>
+                                    <input type="number" step="0.1" min="0" id="hairLengthCm" class="form-control" placeholder="e.g., 32.5" required>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="hairFallLevel" class="form-label small fw-semibold">Hair Fall Level (1–5)</label>
+                                    <select id="hairFallLevel" class="form-select" required>
+                                        <option value="1">1 - Very Low</option>
+                                        <option value="2">2 - Low</option>
+                                        <option value="3" selected>3 - Moderate</option>
+                                        <option value="4">4 - High</option>
+                                        <option value="5">5 - Severe</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="productOrTreatment" class="form-label small fw-semibold">Product / Treatment</label>
+                                <select id="productOrTreatment" class="form-select" required>
+                                    <option value="Vinya Herbal Hair Oil">Vinya Herbal Hair Oil</option>
+                                    <option value="Vinya Ayurvedic Shampoo Bar">Vinya Ayurvedic Shampoo Bar</option>
+                                    <option value="Hair Oil + Shampoo Bar Routine">Hair Oil + Shampoo Bar Routine</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="progressNotes" class="form-label small fw-semibold">Notes</label>
+                                <textarea id="progressNotes" class="form-control" rows="3" placeholder="e.g., Less hair fall during wash..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-vinya w-100 py-2">Save Progress Record</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="panel mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <h6 class="fw-bold mb-0">Hair Length Curve (cm)</h6>
+                                <small class="text-muted">Smooth growth trend over time</small>
+                            </div>
+                            <span class="badge bg-dark" id="recordCountBadge">0 Records</span>
+                        </div>
+                        <div style="height: 200px;">
+                            <canvas id="lengthCurveChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h6 class="fw-bold mb-0">Hair Fall Level (1–5)</h6>
+                        <small class="text-muted">Lower bars mean less hair fall</small>
+                        <div style="height: 160px;" class="mt-2">
+                            <canvas id="fallBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="panel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Progress Records Table</h5>
+                    <span class="small text-muted" id="tableUserLabel"></span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Hair Length (cm)</th>
+                                <th>Hair Fall (1–5)</th>
+                                <th>Product / Treatment</th>
+                                <th>Notes</th>
+                                <th class="text-center" style="width: 90px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="progressTableBody">
+                            <tr><td colspan="6" class="text-center text-muted py-3">No progress records logged yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="text-center small">© 2026 Vinya Ayurveda. All rights reserved. Developed by Group 21 - Team Tetro.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const HAIRCARE_API = "http://localhost:8080/api/haircare";
+        const PROGRESS_KEY = "vinyaProgressRecords";
+        const PROFILE_KEY = "vinyaHairProfile";
+
+        let lengthChart = null;
+        let fallChart = null;
+
+        function getCurrentUser() {
+            try { return JSON.parse(localStorage.getItem("vinyaCurrentUser") || "null"); }
+            catch { return null; }
+        }
+
+        function authHeaders(extra = {}) {
+            const user = getCurrentUser();
+            const headers = { ...extra };
+            if (user && user.email) headers["X-Customer-Email"] = user.email.trim().toLowerCase();
+            return headers;
+        }
+
+        function setSyncBadge(online, msg) {
+            const badge = document.getElementById("syncStatusBadge");
+            badge.textContent = msg || (online ? "MySQL Connected" : "Local Fallback");
+            badge.className = online ? "badge bg-success" : "badge bg-warning text-dark";
+        }
+
+        function updateTopCounters() {
+            const cart = JSON.parse(localStorage.getItem("vinyaCart") || "[]");
+            const totalQty = Array.isArray(cart) ? cart.reduce((s, i) => s + (i.qty || 1), 0) : 0;
+            document.getElementById("topCartCount").textContent = totalQty;
+        }
+
+        function applyProfileToUI(profile, currentUser) {
+            const hairType = profile.hairType || (currentUser && currentUser.hairType) || "Wavy";
+            const scalpType = profile.scalpType || "Normal";
+            const concerns = profile.concerns || "Hair Fall";
+
+            document.getElementById("dispHairType").textContent = hairType;
+            document.getElementById("dispScalpType").textContent = scalpType;
+            document.getElementById("dispConcerns").textContent = concerns;
+
+            document.getElementById("editHairType").value = hairType;
+            document.getElementById("editScalpType").value = scalpType;
+            document.getElementById("editConcerns").value = concerns;
+            document.getElementById("editProfileNotes").value = profile.notes || "";
+        }
+
+        async function loadProfileAndRoutine() {
+            const user = getCurrentUser();
+            const navAuthBtn = document.getElementById("navAuthBtn");
+
+            if (user && (user.fullName || user.email)) {
+                document.getElementById("profileUserName").textContent = user.fullName || user.email;
+                document.getElementById("profileUserEmail").textContent = user.email || "";
+                document.getElementById("tableUserLabel").textContent = user.email || "";
+                if (navAuthBtn) {
+                    navAuthBtn.textContent = "LOGOUT";
+                    navAuthBtn.href = "#";
+                    navAuthBtn.onclick = (e) => {
+                        e.preventDefault();
+                        localStorage.removeItem("vinyaCurrentUser");
+                        window.location.reload();
+                    };
+                }
+            }
+
+            const localProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+            applyProfileToUI(localProfile, user);
+
+            if (user && user.email) {
+                try {
+                    const res = await fetch(`${HAIRCARE_API}/profile?email=${encodeURIComponent(user.email)}`, {
+                        headers: authHeaders()
+                    });
+                    if (res.ok) {
+                        setSyncBadge(true);
+                        const db = await res.json();
+                        if (db) {
+                            const merged = {
+                                hairType: db.hairType || localProfile.hairType || "Wavy",
+                                scalpType: db.scalpType || localProfile.scalpType || "Normal",
+                                concerns: db.concerns || localProfile.concerns || "Hair Fall",
+                                notes: db.notes || ""
+                            };
+                            localStorage.setItem(PROFILE_KEY, JSON.stringify(merged));
+                            applyProfileToUI(merged, user);
+                        }
+                    }
+                } catch { setSyncBadge(false); }
+            }
+
+            const rawRoutine = localStorage.getItem("vinyaSavedRoutine") || localStorage.getItem("savedRoutine") || localStorage.getItem("recommendationResult");
+            if (rawRoutine) {
+                try {
+                    const p = JSON.parse(rawRoutine);
+                    document.getElementById("savedRoutineName").textContent = p.title || p.routineTitle || p.routine || "Personalized Ayurvedic Routine";
+                    document.getElementById("savedRoutineDesc").textContent = p.description || p.reason || "Saved from your Hair & Scalp Assessment.";
+                } catch {
+                    document.getElementById("savedRoutineName").textContent = rawRoutine;
+                }
+            }
+        }
+
+        document.getElementById("toggleEditProfileBtn").addEventListener("click", () => {
+            document.getElementById("editProfileForm").classList.toggle("d-none");
+        });
+        document.getElementById("cancelEditProfileBtn").addEventListener("click", () => {
+            document.getElementById("editProfileForm").classList.add("d-none");
+        });
+
+        document.getElementById("editProfileForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const updated = {
+                hairType: document.getElementById("editHairType").value,
+                scalpType: document.getElementById("editScalpType").value,
+                concerns: document.getElementById("editConcerns").value.trim() || "Hair Fall",
+                notes: document.getElementById("editProfileNotes").value.trim()
+            };
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
+
+            if (user && user.email) {
+                try {
+                    const res = await fetch(`${HAIRCARE_API}/profile`, {
+                        method: "POST",
+                        headers: authHeaders({ "Content-Type": "application/json" }),
+                        body: JSON.stringify({
+                            customerEmail: user.email.trim().toLowerCase(),
+                            displayName: user.fullName || user.email,
+                            ...updated
+                        })
+                    });
+                    if (res.ok) setSyncBadge(true);
+                } catch {}
+            }
+            document.getElementById("editProfileForm").classList.add("d-none");
+            loadProfileAndRoutine();
+        });
+
+        function getLocalRecords() {
+            try {
+                const p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]");
+                return Array.isArray(p) ? p : [];
+            } catch { return []; }
+        }
+
+        function renderCharts(records) {
+            const sorted = [...records].sort((a, b) =>
+                String(a.recordDate || a.date || "").localeCompare(String(b.recordDate || b.date || ""))
+            );
+            const labels = sorted.map(r => r.recordDate || r.date || "");
+            const lengths = sorted.map(r => Number(r.hairLengthCm ?? r.hair_length_cm ?? 0));
+            const falls = sorted.map(r => Number(r.hairFallLevel ?? r.hair_fall_level ?? 0));
+
+            if (lengthChart) lengthChart.destroy();
+            if (fallChart) fallChart.destroy();
+
+            lengthChart = new Chart(document.getElementById("lengthCurveChart").getContext("2d"), {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "Hair Length (cm)",
+                        data: lengths,
+                        borderColor: "#c29227",
+                        backgroundColor: "rgba(194, 146, 39, 0.22)",
+                        tension: 0.45,
+                        fill: true,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            fallChart = new Chart(document.getElementById("fallBarChart").getContext("2d"), {
+                type: "bar",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "Hair Fall Level (1–5)",
+                        data: falls,
+                        backgroundColor: "#2d5a27",
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { min: 0, max: 5, ticks: { stepSize: 1 } } }
+                }
+            });
+        }
+
+        function renderTable(records) {
+            const tbody = document.getElementById("progressTableBody");
+            document.getElementById("recordCountBadge").textContent = `${records.length} Record${records.length === 1 ? "" : "s"}`;
+            if (!records.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">No progress records logged yet.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = records.map(rec => `
+                <tr>
+                    <td class="fw-semibold">${rec.recordDate || rec.date || ""}</td>
+                    <td>${rec.hairLengthCm ?? rec.hair_length_cm ?? "-"}</td>
+                    <td><span class="badge badge-soft">${rec.hairFallLevel ?? rec.hair_fall_level ?? "-"}/5</span></td>
+                    <td>${rec.productOrTreatment || rec.productUsed || "-"}</td>
+                    <td>${rec.notes || ""}</td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteRecord('${rec.id}')">Delete</button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        async function loadRecords() {
+            const user = getCurrentUser();
+            if (user && user.email) {
+                try {
+                    const res = await fetch(`${HAIRCARE_API}/progress?email=${encodeURIComponent(user.email)}`, {
+                        headers: authHeaders()
+                    });
+                    if (res.ok) {
+                        setSyncBadge(true);
+                        const rows = await res.json();
+                        if (Array.isArray(rows)) {
+                            localStorage.setItem(PROGRESS_KEY, JSON.stringify(rows));
+                            renderTable(rows);
+                            renderCharts(rows);
+                            return;
+                        }
+                    } else {
+                        setSyncBadge(false, `API ${res.status}`);
+                    }
+                } catch { setSyncBadge(false); }
+            }
+            const local = getLocalRecords();
+            renderTable(local);
+            renderCharts(local);
+        }
+
+        async function deleteRecord(id) {
+            if (!confirm("Delete this progress record?")) return;
+            const user = getCurrentUser();
+            if (user && user.email) {
+                try {
+                    const res = await fetch(`${HAIRCARE_API}/progress/${encodeURIComponent(id)}`, {
+                        method: "DELETE",
+                        headers: authHeaders()
+                    });
+                    if (res.ok || res.status === 204) { await loadRecords(); return; }
+                } catch {}
+            }
+            const updated = getLocalRecords().filter(r => String(r.id) !== String(id));
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(updated));
+            renderTable(updated);
+            renderCharts(updated);
+        }
+
+        document.getElementById("progressForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const alertBox = document.getElementById("progressAlert");
+
+            const payload = {
+                customerEmail: user?.email ? user.email.trim().toLowerCase() : "",
+                recordDate: document.getElementById("recordDate").value,
+                hairLengthCm: parseFloat(document.getElementById("hairLengthCm").value) || 0,
+                hairFallLevel: parseInt(document.getElementById("hairFallLevel").value, 10) || 3,
+                productOrTreatment: document.getElementById("productOrTreatment").value,
+                notes: document.getElementById("progressNotes").value.trim()
+            };
+
+            if (!payload.customerEmail) {
+                alertBox.innerHTML = `<div class="alert alert-warning py-2 small">Please <a href="login.html" class="fw-bold">login</a> first to save to MySQL.</div>`;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${HAIRCARE_API}/progress`, {
+                    method: "POST",
+                    headers: authHeaders({ "Content-Type": "application/json" }),
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    setSyncBadge(true);
+                    document.getElementById("progressNotes").value = "";
+                    document.getElementById("hairLengthCm").value = "";
+                    alertBox.innerHTML = `<div class="alert alert-success py-2 small">Saved to MySQL!</div>`;
+                    await loadRecords();
+                    return;
+                }
+                const errText = await res.text();
+                setSyncBadge(false, `API ${res.status}`);
+                alertBox.innerHTML = `<div class="alert alert-danger py-2 small">Backend error (${res.status}): ${errText || "Check HairCareApiController"}</div>`;
+                return;
+            } catch {
+                setSyncBadge(false);
+            }
+
+            const local = getLocalRecords();
+            local.unshift({ id: String(Date.now()), ...payload });
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(local));
+            renderTable(local);
+            renderCharts(local);
+            alertBox.innerHTML = `<div class="alert alert-warning py-2 small">Saved locally (backend on :8080 not reachable).</div>`;
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("recordDate").valueAsDate = new Date();
+            updateTopCounters();
+            loadProfileAndRoutine();
+            loadRecords();
+        });
+    </script>
+</body>
+</html>

@@ -4,84 +4,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vinya Ayurveda</title>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Project Stylesheet -->
     <link rel="stylesheet" href="style.css">
-    <title>Login Page</title>
 </head>
 <body>
 
-    <!-- Login Form -->
-    <div id="loginPage">
-
-        <h1>Welcome Back!</h1>
-        <p>Please login to your account</p>
-
-        <form>
-            <label for="loginEmail">Email</label><br>
-            <input type="email" id="loginEmail" required>
-            <br><br>
-
-            <label for="loginPassword">Password</label><br>
-            <input type="password" id="loginPassword" required>
-            <br><br>
-
-            <button type="submit">Login</button>
-        </form>
-
-        <p>Don't have an account?</p>
-        <button type="button" onclick="showRegister()">
-            Create Account
-        </button>
-
+    <!-- 1. Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="contact-info">
+                Phone: +61 460 715 528 | Email: vinyaayurvedahairoil@gmail.com
+            </div>
+            <div class="top-actions">
+                <a href="cart.html" class="cart-icon-link">
+                    🛒 <span class="text-success fw-bold">0</span>
+                </a>
+            </div>
+        </div>
     </div>
 
+    <!-- 2. Main Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-3 text-vinya" href="index.html">
+                <img src="images/logo.jpeg" alt="Vinya Ayurveda Logo" class="me-2 rounded-circle style-logo" style="height: 60px; width: 60px; object-fit: cover;">
+                <span>Vinya Ayurveda</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="assessment.html">HAIR QUIZ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recommendation.html">RECOMMENDATIONS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="progress.html">PROGRESS TRACKER</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">SHOP ONLINE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+                </ul>
+                <a class="btn btn-vinya px-4" href="login.html">LOGIN</a>
+            </div>
+        </div>
+    </nav>
 
-    <!-- Registration Form -->
-    <div id="registerPage" hidden>
+    <!-- 3. Login Form Section -->
+    <section class="bg-warm py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="panel">
+                        <div class="text-center mb-4">
+                            <span class="badge badge-soft px-3 py-2 mb-2">WELCOME BACK</span>
+                            <h2 class="fw-bold">Login to Your Account</h2>
+                            <p class="text-muted small">Access your scalp assessment history, herbal remedies, and progress tracker.</p>
+                        </div>
 
-        <h1>Create Account</h1>
-        <p>Register to get started</p>
+                        <div id="loginAlert"></div>
 
-        <form>
-            <label for="fullName">Full Name</label><br>
-            <input type="text" id="fullName" required>
-            <br><br>
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="loginEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="loginEmail" placeholder="example@gmail.com" required>
+                            </div>
 
-            <label for="registerEmail">Email</label><br>
-            <input type="email" id="registerEmail" required>
-            <br><br>
+                            <div class="mb-4">
+                                <label for="loginPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
 
-            <label for="registerPassword">Password</label><br>
-            <input type="password" id="registerPassword" required>
-            <br><br>
+                            <button type="submit" class="btn btn-vinya w-100 py-2">Login</button>
+                        </form>
 
-            <label for="confirmPassword">Confirm Password</label><br>
-            <input type="password" id="confirmPassword" required>
-            <br><br>
+                        <div class="text-center mt-4">
+                            <p class="small text-muted mb-0">
+                                Don't have an account? <a href="register.html" class="text-vinya fw-bold text-decoration-none">Create Account</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <button type="submit">Register</button>
-        </form>
+    <!-- 4. Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <h5 class="fw-bold text-vinya mb-3">Vinya Ayurveda</h5>
+                    <p class="small">Smart Hair-Care Assessment and Progress Management System. Combining natural Ayurvedic tradition with personalized diagnostic care.</p>
+                </div>
 
-        <p>Already have an account?</p>
-        <button type="button" onclick="showLogin()">
-            Back to Login
-        </button>
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="assessment.html">Take Assessment</a></li>
+                        <li class="mb-2"><a href="recommendation.html">Recommendations</a></li>
+                        <li class="mb-2"><a href="progress.html">Progress Tracker</a></li>
+                        <li class="mb-2"><a href="products.html">Shop Online</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
 
-    </div>
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <p class="small mb-2">Phone: +61 460 715 528</p>
+                    <p class="small mb-2">Email: vinyaayurvedahairoil@gmail.com</p>
+                </div>
 
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">Our Locations</h5>
+                    <ul class="list-unstyled small text-light">
+                        <li class="mb-2">📍 Stores in Australia</li>
+                        <li class="mb-2">📍 Stores in New Zealand</li>
+                        <li class="mb-2 text-vinya fw-semibold">✨ Coming up in Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
 
-    <!-- JavaScript -->
+            <hr class="mt-4 border-secondary">
+            <div class="text-center small">
+                © 2026 Vinya Ayurveda. All rights reserved. Developed by Group 21 - Team Tetro.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Login Script -->
     <script>
-        function showRegister() {
-            document.getElementById("loginPage").hidden = true;
-            document.getElementById("registerPage").hidden = false;
-        }
+        const API_BASE = "http://localhost:8080/api/customers";
 
-        function showLogin() {
-            document.getElementById("registerPage").hidden = true;
-            document.getElementById("loginPage").hidden = false;
-        }
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+            const alertBox = document.getElementById("loginAlert");
+
+            try {
+                const res = await fetch(`${API_BASE}/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    const msg = data.error || "Invalid email or password. If you are new, please create an account first.";
+                    alertBox.innerHTML = `<div class="alert alert-danger">${msg}</div>`;
+                    return;
+                }
+
+                localStorage.setItem("vinyaCurrentUser", JSON.stringify(data));
+                alertBox.innerHTML = `<div class="alert alert-success">Welcome back, ${data.fullName || data.email}! Redirecting...</div>`;
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 1000);
+            } catch (err) {
+                alertBox.innerHTML = `<div class="alert alert-danger">Cannot reach backend server (http://localhost:8080). Check if Spring Boot is running.</div>`;
+            }
+        });
     </script>
-
+    
 </body>
 </html>
-
