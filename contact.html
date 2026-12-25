@@ -172,62 +172,67 @@
     
      <!-- Send Contact Form Data to Spring Boot Backend (/api/customers) -->
     <script>
-        const CUSTOMER_API_URL = "http://localhost:8080/api/customers";
+    const CUSTOMER_API_URL = "http://localhost:8080/api/customers";
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const form = document.getElementById("contactForm");
-            const statusDiv = document.getElementById("contactStatus");
-            const submitBtn = document.getElementById("submitBtn");
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("contactForm");
+        const statusDiv = document.getElementById("contactStatus");
+        const submitBtn = document.getElementById("submitBtn");
 
-            if (!form) return;
+        if (!form) return;
 
-            form.addEventListener("submit", async (e) => {
-                e.preventDefault();
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
 
-                
-                const customerData = {
-                    fullName: document.getElementById("fullName").value.trim(),
-                    email: document.getElementById("email").value.trim(),
-                    phone: document.getElementById("phone").value.trim(),
-                    message: document.getElementById("message").value.trim()
-                };
+            const customerData = {
+                fullName: document.getElementById("fullName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                message: document.getElementById("message").value.trim()
+            };
 
-                submitBtn.disabled = true;
-                submitBtn.textContent = "SENDING...";
-                statusDiv.innerHTML = "";
+            submitBtn.disabled = true;
+            submitBtn.textContent = "SENDING...";
+            statusDiv.innerHTML = "";
 
-                try {
-                    const response = await fetch(CUSTOMER_API_URL, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(customerData)
-                    });
+            try {
+                const response = await fetch(CUSTOMER_API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(customerData)
+                });
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! Status: ${response.status}`);
-                    }
-
-                    const saved = await response.json();
-
-                    statusDiv.innerHTML = `
-                        <div class="alert alert-success mt-2 mb-0" role="alert">
-                            Thank you, <strong>${saved.fullName}</strong>! Your details have been saved.
-                        </div>
-                    `;
-                    form.reset();
-                } catch (err) {
-                    console.error("Failed to submit contact form:", err);
-                    statusDiv.innerHTML = `
-                        <div class="alert alert-danger mt-2 mb-0" role="alert">
-                            Could not submit your details. Please make sure the Spring Boot backend is running on <code>localhost:8080</code>.
-                        </div>
-                    `;
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "SEND MESSAGE";
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
                 }
-            });
+
+                const saved = await response.json();
+
+                const alertEl = document.createElement("div");
+                alertEl.className = "alert alert-success mt-2 mb-0";
+                alertEl.setAttribute("role", "alert");
+                alertEl.append("Thank you, ");
+                const strongEl = document.createElement("strong");
+                strongEl.textContent = saved.fullName || customerData.fullName;
+                alertEl.append(strongEl);
+                alertEl.append("! Your details have been saved.");
+                statusDiv.replaceChildren(alertEl);
+
+                form.reset();
+            } catch (err) {
+                console.error("Failed to submit contact form:", err);
+                statusDiv.innerHTML = `
+                    <div class="alert alert-danger mt-2 mb-0" role="alert">
+                        Could not submit your details. Please make sure the Spring Boot backend is running on <code>localhost:8080</code>.
+                    </div>
+                `;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "SEND MESSAGE";
+            }
         });
-    </script>       
+    });
+</script>
+
+</body>
+</html>

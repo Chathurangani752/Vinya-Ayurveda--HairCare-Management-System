@@ -1,4 +1,3 @@
-
 package com.vinyaayurveda.backend.controller;
 
 import com.vinyaayurveda.backend.model.Customer;
@@ -36,7 +35,37 @@ public class CustomerController {
 
     @PostMapping
     public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer) {
+        String email = customer.getEmail() != null ? customer.getEmail().trim().toLowerCase() : "";
+        String fullName = customer.getFullName() != null ? customer.getFullName().trim() : null;
+        String phone = customer.getPhone() != null ? customer.getPhone().trim() : null;
+        String message = customer.getMessage() != null ? customer.getMessage().trim() : null;
+
+        if (!email.isBlank()) {
+            Optional<Customer> existingOpt = customerRepository.findByEmail(email);
+            if (existingOpt.isPresent()) {
+                Customer existing = existingOpt.get();
+                if (fullName != null && !fullName.isBlank()
+                        && (existing.getFullName() == null || existing.getFullName().isBlank())) {
+                    existing.setFullName(fullName);
+                }
+                if (phone != null && !phone.isBlank()) {
+                    existing.setPhone(phone);
+                }
+                if (message != null && !message.isBlank()) {
+                    existing.setMessage(message);
+                }
+                Customer updated = customerRepository.save(existing);
+                updated.setPassword(null);
+                return ResponseEntity.ok(updated);
+            }
+            customer.setEmail(email);
+        }
+
+        customer.setFullName(fullName);
+        customer.setPhone(phone);
+        customer.setMessage(message);
         Customer savedCustomer = customerRepository.save(customer);
+        savedCustomer.setPassword(null);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedCustomer);
     }
 
@@ -45,10 +74,11 @@ public class CustomerController {
         if (input.getEmail() == null || input.getEmail().isBlank()) {
             return ResponseEntity.badRequest().body(Map.of("error", "Email is required"));
         }
-        if (customerRepository.findByEmail(input.getEmail().trim()).isPresent()) {
+        String email = input.getEmail().trim().toLowerCase();
+        if (customerRepository.findByEmail(email).isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "Email already registered"));
         }
-        input.setEmail(input.getEmail().trim());
+        input.setEmail(email);
         Customer saved = customerRepository.save(input);
         saved.setPassword(null);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
@@ -56,7 +86,7 @@ public class CustomerController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
-        String email = credentials.getOrDefault("email", "").trim();
+        String email = credentials.getOrDefault("email", "").trim().toLowerCase();
         String password = credentials.getOrDefault("password", "");
 
         Optional<Customer> found = customerRepository.findByEmail(email);
@@ -65,9 +95,9 @@ public class CustomerController {
         }
 
         Customer customer = found.get();
-        if (customer.getPassword() != null && !customer.getPassword().isBlank()
-                && !customer.getPassword().equals(password)) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid password"));
+        if (customer.getPassword() == null || customer.getPassword().isBlank()
+                || !customer.getPassword().equals(password)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
 
         customer.setPassword(null);
